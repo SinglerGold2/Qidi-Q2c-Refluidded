@@ -54,6 +54,10 @@ Chinese comments were translated to English, missing comments were added where
 sections were touched, and commented-out vendor blocks were kept as comments
 instead of being deleted.
 
+Every macro in `gcode_macro.cfg`, `timelapse.cfg`, `KAMP_Settings.cfg` and
+`printer.cfg` carries an English `description:` line. Fluidd shows it in the
+macro list, and internal helpers are documented the same way.
+
 ## PID tuning
 
 Three macros wrap `PID_CALIBRATE` and save the result with `SAVE_CONFIG`:
