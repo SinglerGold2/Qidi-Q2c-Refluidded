@@ -93,6 +93,9 @@ The rest of the include block (`MCU_ID.cfg`, `timelapse.cfg`,
 - No value, pin or macro body was changed. The effective configuration was
   read from Moonraker before and after the change: 152 sections, identical
   values; Klipper reports `ready` after `FIRMWARE_RESTART`.
+- On 2026-11-30 the input shaper was calibrated to X `mzv` 51.0 Hz and Y
+  `mzv` 40.2 Hz, and the nozzle and bed PID values were refreshed. The box
+  PID was skipped.
 - The previous files are kept on the printer as `*.bak.2026-11-30`.
 - `MCU_ID.cfg` was left alone: the printer rewrites it on every start.
 
