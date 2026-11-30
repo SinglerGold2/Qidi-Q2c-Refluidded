@@ -93,6 +93,9 @@ The rest of the include block (`MCU_ID.cfg`, `timelapse.cfg`,
 - No value, pin or macro body was changed. The effective configuration was
   read from Moonraker before and after the change: 152 sections, identical
   values; Klipper reports `ready` after `FIRMWARE_RESTART`.
+- `PRINT_START` and `G29` use `G28 O` to skip axes that are already homed, and
+  `Z_TILT_ADJUST` runs after the bed is hot. The two fixed 3 s waits were
+  reduced. Write-back and acceleration settings are unchanged.
 - On 2026-11-30 the input shaper was calibrated to X `mzv` 51.0 Hz and Y
   `mzv` 40.2 Hz, and the nozzle and bed PID values were refreshed. The box
   PID was skipped.
