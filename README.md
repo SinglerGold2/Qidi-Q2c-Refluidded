@@ -26,7 +26,6 @@ printer. It mirrors one machine, it is not a generic distribution.
 | `timelapse.cfg` | timelapse macros |
 | `klipper-macros-qd/gcode_macro.cfg` | vendor macros |
 | `klipper-macros-qd/KAMP_Settings.cfg` | KAMP settings and adaptive mesh override |
-| `klipper-macros-qd/Adaptive_Meshing.cfg`, `Line_Purge.cfg`, `Smart_Park.cfg` | optional KAMP modules, present in the repo but not included on this machine |
 | `moonraker.conf` | Moonraker, trusted clients, timelapse paths |
 | `crowsnest.conf` | camera |
 | `drying.conf` | box drying |
@@ -45,7 +44,9 @@ auto-generated `SAVE_CONFIG` block.
 lifecycle, nozzle cleaning and filament handling, tool changes `T0` to `T15`,
 calibration and leveling, temperatures/fans/motion, and status/light/buzzer.
 
-`box.cfg` groups the four slots, the feeder motion, the box heater and its
+The optional KAMP modules (`Adaptive_Meshing.cfg`, `Line_Purge.cfg`, `Smart_Park.cfg`) are not part of this machine and are not kept in the repository; the matching include lines in `KAMP_Settings.cfg` are commented out.
+
+The `box.cfg` groups the four slots, the feeder motion, the box heater and its
 sensors, the fans, the RFID readers, the box extras and the box MCU.
 
 Chinese comments were translated to English, missing comments were added where
