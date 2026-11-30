@@ -40,9 +40,10 @@ probe and mesh, bed screws and Z tilt, fans and cooling, light and buzzer,
 drives, filament runout, Qidi Box and vendor extensions, and finally the
 auto-generated `SAVE_CONFIG` block.
 
-`gcode_macro.cfg` is grouped by purpose: printer parameters and homing, print
-lifecycle, nozzle cleaning and filament handling, tool changes `T0` to `T15`,
-calibration and leveling, temperatures/fans/motion, and status/light/buzzer.
+`gcode_macro.cfg` follows the structure of the reference `macros.cfg`: homing
+and parameters, print lifecycle, nozzle cleaning and filament handling, fan
+macros, temperature macros, sound and light, Z-height and leveling, calibration
+and tuning, PID tuning, tool changes `T0` to `T15`, and status.
 
 The optional KAMP modules (`Adaptive_Meshing.cfg`, `Line_Purge.cfg`, `Smart_Park.cfg`) are not part of this machine and are not kept in the repository; the matching include lines in `KAMP_Settings.cfg` are commented out.
 
@@ -52,6 +53,20 @@ sensors, the fans, the RFID readers, the box extras and the box MCU.
 Chinese comments were translated to English, missing comments were added where
 sections were touched, and commented-out vendor blocks were kept as comments
 instead of being deleted.
+
+## PID tuning
+
+Three macros wrap `PID_CALIBRATE` and save the result with `SAVE_CONFIG`:
+
+| Macro | Heater | Default target | Cycles |
+|---|---|---|---|
+| `NOZZLE_PID_TUNE` | `extruder` | 210 C | default |
+| `BED_PID_TUNE` | `heater_bed` | 80 C | 5 |
+| `BOX_PID_TUNE` | `heater_box1` (drying) | 45 C, capped at 90 C | 3 |
+
+They come from the operator's `macros.cfg`. The original `CHAMBER_PID_TUNE`
+was adapted to `BOX_PID_TUNE`, because the Q2C has no chamber heater; the
+drying heater of the Qidi Box is the comparable circuit.
 
 ## Include order
 
