@@ -46,7 +46,7 @@ calibration and leveling, temperatures/fans/motion, and status/light/buzzer.
 
 The optional KAMP modules (`Adaptive_Meshing.cfg`, `Line_Purge.cfg`, `Smart_Park.cfg`) are not part of this machine and are not kept in the repository; the matching include lines in `KAMP_Settings.cfg` are commented out.
 
-The `box.cfg` groups the four slots, the feeder motion, the box heater and its
+`box.cfg` groups the four slots, the feeder motion, the box heater and its
 sensors, the fans, the RFID readers, the box extras and the box MCU.
 
 Chinese comments were translated to English, missing comments were added where
